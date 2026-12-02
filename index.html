@@ -3,280 +3,432 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuare Limitada — Impresoras y monitores reacondicionados</title>
-<meta name="description" content="Impresoras láser y monitores reacondicionados, probados y listos para trabajar. HP, Brother, Canon, LG y más. Cotiza con Cuare Limitada.">
-<meta name="theme-color" content="#ff2d1f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='12' cy='12' r='8' fill='%23ffd400'/%3E%3Crect x='14' y='14' width='14' height='14' fill='%23ff2d1f' style='mix-blend-mode:multiply'/%3E%3Cpath d='M4 30 L14 14 L24 30Z' fill='%231d3bff' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
+<title>Cuare Limitada — Impresión gran formato y equipos de oficina</title>
+<meta name="description" content="Impresión de gran formato con plotter HP Latex 360: papel mural, vinilo, rotulación, DTF y DTF UV. Además, impresoras láser y monitores reacondicionados en Santiago.">
+<meta name="theme-color" content="#0b1430">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b1430'/%3E%3Ccircle cx='11' cy='16' r='4' fill='%23ffc21a'/%3E%3Ccircle cx='17' cy='16' r='4' fill='%23e8322b'/%3E%3Ccircle cx='23' cy='16' r='4' fill='%232348ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261129">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261201-3">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
-<!-- Splash: tres planchas de color que entran en registro -->
-<div class="splash" data-splash aria-hidden="true">
-  <div class="splash-plates"><i class="sp sp-y"></i><i class="sp sp-r"></i><i class="sp sp-b"></i></div>
-  <p class="splash-word">CUARE</p>
-  <p class="splash-meta mono">Ajustando registro…</p>
+<!-- ============ AVISOS ============ -->
+<div class="announce" data-announce>
+  <button type="button" class="announce-arrow" data-announce-prev aria-label="Aviso anterior">‹</button>
+  <div class="announce-track" aria-live="polite">
+    <p class="is-on">Cotiza por WhatsApp al <a href="https://wa.me/56936165116" data-wa target="_blank" rel="noopener">+56 9 3616 5116</a> y te respondemos con precio y plazo</p>
+    <p>Impresión de gran formato hasta 1,63 m con plotter HP Latex 360</p>
+    <p>Impresoras y monitores revisados uno por uno antes de salir</p>
+  </div>
+  <button type="button" class="announce-arrow" data-announce-next aria-label="Aviso siguiente">›</button>
 </div>
 
-<!-- Cursor de registro (solo puntero fino) -->
-<div class="cursor" data-cursor aria-hidden="true">
-  <svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 0v40M0 20h40" stroke="currentColor" stroke-width="1.5"/></svg>
-  <span class="cursor-xy mono" data-cursor-xy>[000, 000]</span>
-</div>
+<!-- ============ CABECERA ============ -->
+<header class="site-header" data-header>
+  <div class="header-main">
+    <a href="#top" class="logo" aria-label="Cuare Limitada, inicio">
+      <span class="logo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="logo-word">Cuare<small>Limitada</small></span>
+    </a>
 
-<header class="nav" data-nav>
-  <a href="#top" class="logo" aria-label="Cuare Limitada, inicio">
-    <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="logo-word">CUARE<small>LTDA.</small></span>
-  </a>
-  <nav class="nav-links" aria-label="Principal">
-    <a href="#impresoras" data-invert>Impresoras</a>
-    <a href="#monitores" data-invert>Monitores</a>
-    <a href="#proceso" data-invert>Proceso</a>
-    <a href="#contacto" data-invert>Contacto</a>
+    <!-- Buscador: todo el catálogo -->
+    <div class="finder" data-finder>
+      <div class="finder-bar">
+        <input type="search" data-finder-input placeholder="¿Qué estás buscando? Mural, vinilo, DTF, HP, monitor…" aria-label="Buscar servicios y equipos" autocomplete="off" aria-controls="finder-panel" aria-expanded="false">
+        <button type="button" class="finder-all" data-finder-all aria-controls="finder-panel" aria-label="Ver todo el catálogo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="finder-panel" id="finder-panel" data-finder-panel hidden></div>
+    </div>
+
+    <div class="header-actions">
+      <a href="https://wa.me/56936165116" class="header-call" data-wa target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span><small>Cotiza por WhatsApp</small><b>+56 9 3616 5116</b></span>
+      </a>
+      <a href="#contacto" class="btn btn-red btn-sm header-cta">Cotizar</a>
+    </div>
+  </div>
+
+  <nav class="catnav" aria-label="Catálogo">
+    <button type="button" class="catnav-all" data-finder-cat="">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Todo <span data-finder-count>(19)</span>
+    </button>
+    <a href="#servicios" data-finder-cat="Servicios">Servicios de impresión</a>
+    <a href="#plotter" data-finder-cat="Plotter">Plotter HP Latex</a>
+    <a href="#impresoras" data-finder-cat="Impresoras">Impresoras</a>
+    <a href="#monitores" data-finder-cat="Monitores">Monitores</a>
+    <a href="#toner" data-finder-cat="Tóner">Tóner</a>
+    <a href="#proceso" class="catnav-plain">Cómo trabajamos</a>
+    <a href="#contacto" class="catnav-plain">Contacto</a>
   </nav>
-  <a href="#contacto" class="btn btn-ink nav-cta">Cotizar equipos <span aria-hidden="true">→</span></a>
-  <button class="nav-burger" data-burger aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú"><i></i><i></i></button>
 </header>
-<div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-  <a href="#impresoras">Impresoras</a><a href="#monitores">Monitores</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a>
-</div>
+
+<!-- ============ BENEFICIOS ============ -->
+<ul class="perks" aria-label="Por qué Cuare">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Cotización rápida por WhatsApp</li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Equipos probados uno por uno</li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M3 9v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9M7 9V5h10v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Gran formato hasta 1,63 m de ancho</li>
+</ul>
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <div class="hero-halftone" aria-hidden="true"></div>
-  <div class="hero-shapes" aria-hidden="true">
-    <i class="shape shape-circle" data-depth="0.6"></i>
-    <i class="shape shape-square" data-depth="-0.4"></i>
-    <i class="shape shape-tri" data-depth="0.9"></i>
-  </div>
-  <span class="regmark regmark-tl" aria-hidden="true"></span>
-  <span class="regmark regmark-tr" aria-hidden="true"></span>
-  <span class="regmark regmark-bl" aria-hidden="true"></span>
-  <span class="regmark regmark-br" aria-hidden="true"></span>
+<!-- ============ BANNERS ============ -->
+<section class="banner" id="top" aria-roledescription="carrusel" aria-label="Destacados" data-banner>
+  <div class="banner-track">
 
-  <div class="hero-grid">
-    <p class="kicker mono hero-kicker"><span class="dot dot-r"></span>01 — Impresoras y monitores reacondicionados · Chile</p>
-
-    <h1 class="hero-title" aria-label="Imprime sin pausa." data-plates>
-      <span class="plate plate-y" aria-hidden="true">IMPRIME<br>SIN<br>PAUSA.</span>
-      <span class="plate plate-r" aria-hidden="true">IMPRIME<br>SIN<br>PAUSA.</span>
-      <span class="plate plate-b" aria-hidden="true">IMPRIME<br>SIN<br>PAUSA.</span>
-    </h1>
-
-    <div class="hero-side">
-      <p class="hero-lead">Equipos de oficina con segunda vida. Cada impresora y cada monitor pasa por nuestro banco de pruebas antes de llegar a tu escritorio.</p>
-      <div class="hero-ctas">
-        <a href="#impresoras" class="btn btn-red">Ver impresoras</a>
-        <a href="#contacto" class="btn btn-line" data-invert>Pedir cotización</a>
+    <article class="slide slide-blue is-active" aria-roledescription="diapositiva" aria-label="1 de 4">
+      <div class="slide-copy">
+        <span class="slide-tag">Gran formato</span>
+        <h1 class="slide-title">Impresión a todo color,<br>hasta 1,63 m de ancho.</h1>
+        <p class="slide-sub">Papel mural, vinilos, lonas y rotulación con nuestro plotter HP Latex 360. Tintas látex: secas al salir y sin olor.</p>
+        <div class="slide-actions">
+          <a href="https://wa.me/56936165116" class="btn btn-red" data-wa data-wa-text="Hola Cuare, quiero cotizar una impresión en gran formato." target="_blank" rel="noopener">Cotizar impresión</a>
+          <a href="#servicios" class="btn btn-line">Ver servicios</a>
+        </div>
       </div>
-      <dl class="hero-spec mono">
-        <div><dt class="sw sw-r"></dt><dd>Probadas</dd></div>
-        <div><dt class="sw sw-b"></dt><dd>Limpias</dd></div>
-        <div><dt class="sw sw-y"></dt><dd>Listas</dd></div>
-      </dl>
-    </div>
+      <div class="slide-visual">
+        <i class="slash slash-a" aria-hidden="true"></i><i class="slash slash-b" aria-hidden="true"></i>
+        <figure class="slide-media slide-video">
+          <video data-hero-video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-gran-formato.webp" aria-hidden="true">
+            <source src="assets/video/portada-impresion-movil.mp4" type="video/mp4" media="(max-width: 700px)">
+            <source src="assets/video/portada-impresion.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <figure class="slide-media slide-inset"><img src="assets/img/plotter-hp-latex-360.webp" alt="Plotter HP de gran formato imprimiendo afiches a color"></figure>
+        <div class="slide-badge"><small>Plotter</small><b>HP Latex 360</b><span>Tintas látex · Interior y exterior</span></div>
+      </div>
+    </article>
 
-    <figure class="ph hero-ph" data-tilt>
-      <img src="assets/img/hero-impresora.webp" alt="Impresora láser reacondicionada de Cuare Limitada" fetchpriority="high" onerror="this.remove()">
-      <figcaption class="ph-label mono"><b>Foto principal</b>assets/img/hero-impresora.webp</figcaption>
-    </figure>
+    <article class="slide slide-red" aria-roledescription="diapositiva" aria-label="2 de 4">
+      <div class="slide-copy">
+        <span class="slide-tag">Estampado</span>
+        <h2 class="slide-title">DTF textil y DTF UV<br>para tu marca.</h2>
+        <p class="slide-sub">Poleras, polerones y uniformes con colores vivos. Y transfer UV para tazas, botellas y cajas: se pega y listo.</p>
+        <div class="slide-actions">
+          <a href="https://wa.me/56936165116" class="btn btn-red" data-wa data-wa-text="Hola Cuare, quiero cotizar estampado DTF." target="_blank" rel="noopener">Cotizar estampado</a>
+          <a href="#servicios" class="btn btn-line">Ver servicios</a>
+        </div>
+      </div>
+      <div class="slide-visual">
+        <i class="slash slash-a" aria-hidden="true"></i><i class="slash slash-b" aria-hidden="true"></i>
+        <figure class="slide-media slide-main"><img src="assets/img/servicio-dtf.webp" alt="Poleras estampadas" loading="lazy"></figure>
+        <figure class="slide-media slide-inset"><img src="assets/img/servicio-dtf-uv.webp" alt="Tazas con diseños impresos" loading="lazy"></figure>
+        <div class="slide-badge"><small>Para</small><b>Poleras y tazas</b><span>Botellas, cajas y más</span></div>
+      </div>
+    </article>
+
+    <article class="slide slide-yellow" aria-roledescription="diapositiva" aria-label="3 de 4">
+      <div class="slide-copy">
+        <span class="slide-tag">Equipos reacondicionados</span>
+        <h2 class="slide-title">Impresoras láser<br>desde $40.000.</h2>
+        <p class="slide-sub">HP, Brother y Canon revisadas una por una: limpieza, pruebas y consumibles al día.</p>
+        <div class="slide-actions">
+          <a href="#impresoras" class="btn btn-red">Ver impresoras</a>
+          <a href="https://wa.me/56936165116" class="btn btn-line" data-wa data-wa-text="Hola Cuare, busco una impresora láser." target="_blank" rel="noopener">Consultar</a>
+        </div>
+      </div>
+      <div class="slide-visual">
+        <i class="slash slash-a" aria-hidden="true"></i><i class="slash slash-b" aria-hidden="true"></i>
+        <figure class="slide-media slide-main"><img src="assets/img/proceso-revision.webp" alt="Impresora láser abierta durante la revisión" loading="lazy"></figure>
+        <figure class="slide-media slide-inset"><img src="assets/img/toner-consumibles.webp" alt="Cartuchos de tóner de colores" loading="lazy"></figure>
+        <div class="slide-badge"><small>Desde</small><b class="slide-badge-big">$40.000</b><span>Revisadas una por una</span></div>
+      </div>
+    </article>
+
+    <article class="slide slide-blue" aria-roledescription="diapositiva" aria-label="4 de 4">
+      <div class="slide-copy">
+        <span class="slide-tag">Monitores</span>
+        <h2 class="slide-title">Monitores LG<br>desde $20.000.</h2>
+        <p class="slide-sub">De 19″ a 22″, probados y con base regulable. Arma puestos completos sin pagar precio de vitrina.</p>
+        <div class="slide-actions">
+          <a href="#monitores" class="btn btn-red">Ver monitores</a>
+          <a href="https://wa.me/56936165116" class="btn btn-line" data-wa data-wa-text="Hola Cuare, necesito monitores." target="_blank" rel="noopener">Consultar</a>
+        </div>
+      </div>
+      <div class="slide-visual">
+        <i class="slash slash-a" aria-hidden="true"></i><i class="slash slash-b" aria-hidden="true"></i>
+        <figure class="slide-media slide-main"><img src="assets/img/monitores-puesto.webp" alt="Escritorio con monitor" loading="lazy"></figure>
+        <figure class="slide-media slide-inset slide-inset-white"><img src="assets/img/monitor-lg-w1943c.webp" alt="Monitor LG de 19 pulgadas" loading="lazy"></figure>
+        <div class="slide-badge"><small>Desde</small><b class="slide-badge-big">$20.000</b><span>19″ a 22″ · por volumen</span></div>
+      </div>
+    </article>
   </div>
 
-  <p class="hero-scroll mono" aria-hidden="true"><span>Desliza</span><i></i></p>
+  <div class="banner-ui">
+    <button type="button" class="banner-arrow" data-banner-prev aria-label="Banner anterior">‹</button>
+    <div class="banner-dots" role="tablist" aria-label="Elegir banner">
+      <button type="button" role="tab" aria-label="Banner 1" aria-selected="true" class="is-on"></button>
+      <button type="button" role="tab" aria-label="Banner 2" aria-selected="false"></button>
+      <button type="button" role="tab" aria-label="Banner 3" aria-selected="false"></button>
+      <button type="button" role="tab" aria-label="Banner 4" aria-selected="false"></button>
+    </div>
+    <button type="button" class="banner-arrow" data-banner-next aria-label="Banner siguiente">›</button>
+  </div>
 </section>
 
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-label="Marcas en bodega: HP, Brother, Canon, Lexmark, LG, ViewSonic">
-  <div class="marquee-track" aria-hidden="true">
-    <span>HP</span><b class="m-sq"></b><span>Brother</span><b class="m-ci"></b><span>Canon</span><b class="m-tr"></b><span>Lexmark</span><b class="m-sq"></b><span>LG</span><b class="m-ci"></b><span>ViewSonic</span><b class="m-tr"></b>
-    <span>HP</span><b class="m-sq"></b><span>Brother</span><b class="m-ci"></b><span>Canon</span><b class="m-tr"></b><span>Lexmark</span><b class="m-sq"></b><span>LG</span><b class="m-ci"></b><span>ViewSonic</span><b class="m-tr"></b>
+<!-- ============ ACCESOS RÁPIDOS ============ -->
+<nav class="quick" aria-label="Accesos rápidos">
+  <a href="#servicios" data-finder-q="mural"><img src="assets/img/servicio-papel-mural.webp" alt="" loading="lazy"><span>Papel mural</span></a>
+  <a href="#servicios" data-finder-q="vinilo"><img src="assets/img/servicio-vinilo.webp" alt="" loading="lazy"><span>Vinilos y stickers</span></a>
+  <a href="#servicios" data-finder-q="rotulacion"><img src="assets/img/servicio-rotulacion.webp" alt="" loading="lazy"><span>Rotulación</span></a>
+  <a href="#servicios" data-finder-q="dtf"><img src="assets/img/servicio-dtf.webp" alt="" loading="lazy"><span>DTF y DTF UV</span></a>
+  <a href="#impresoras" data-finder-cat="Impresoras"><img src="assets/img/proceso-revision.webp" alt="" loading="lazy"><span>Impresoras</span></a>
+  <a href="#monitores" data-finder-cat="Monitores"><img src="assets/img/monitor-lg-22m38a.webp" alt="" loading="lazy"><span>Monitores</span></a>
+  <a href="#toner" data-finder-cat="Tóner"><img src="assets/img/toner-consumibles.webp" alt="" loading="lazy"><span>Tóner</span></a>
+</nav>
+
+<!-- ============ MARCAS ============ -->
+<div class="brands" aria-label="Marcas con las que trabajamos: HP, Brother, Canon, Lexmark, LG, ViewSonic">
+  <div class="brands-track" aria-hidden="true">
+    <span>HP</span><i></i><span>Brother</span><i></i><span>Canon</span><i></i><span>Lexmark</span><i></i><span>LG</span><i></i><span>ViewSonic</span><i></i>
+    <span>HP</span><i></i><span>Brother</span><i></i><span>Canon</span><i></i><span>Lexmark</span><i></i><span>LG</span><i></i><span>ViewSonic</span><i></i>
   </div>
 </div>
 
-<!-- ============ CIFRAS ============ -->
-<section class="stats" aria-label="Cifras de bodega">
-  <div class="stat stat-y"><span class="stat-n mono" data-count="21">21</span><p>impresoras listas para salir de bodega</p></div>
-  <div class="stat stat-r"><span class="stat-n mono" data-count="25">25</span><p>monitores probados, de 16″ a 22″</p></div>
-  <div class="stat stat-b"><span class="stat-n mono" data-count="6">6</span><p>marcas que conocemos por dentro</p></div>
+<!-- ============ SERVICIOS ============ -->
+<section class="section services" id="servicios">
+  <header class="section-head">
+    <p class="eyebrow"><span class="dot dot-r"></span>Servicios de impresión</p>
+    <h2 class="h2 reveal">Del archivo a la pared,<br>la polera o el auto.</h2>
+    <p class="lead reveal">Imprimimos en gran formato con tintas látex: colores vivos, piezas secas al salir de la máquina y sin olor. Tú traes la idea; nosotros la dejamos lista para instalar.</p>
+  </header>
+
+  <div class="svc-grid">
+    <article class="svc svc-wide reveal" data-item="Papel mural" data-cat="Servicios" data-desc="Murales a medida, interior, sin olor">
+      <img src="assets/img/servicio-papel-mural.webp" alt="Muro decorado con un patrón floral a todo color" loading="lazy">
+      <div class="svc-body">
+        <h3>Papel mural</h3>
+        <p>Murales a medida para casas, oficinas y locales. Diseño propio o el tuyo, impreso al tamaño exacto de la pared.</p>
+        <ul class="tags"><li>Interior</li><li>A medida</li><li>Sin olor</li></ul>
+      </div>
+    </article>
+    <article class="svc reveal" data-item="Vinilo adhesivo y stickers" data-cat="Servicios" data-desc="Vitrinas, señalética, etiquetas, stickers">
+      <img src="assets/img/servicio-vinilo.webp" alt="Rollo de stickers impresos saliendo de la máquina" loading="lazy">
+      <div class="svc-body">
+        <h3>Vinilo adhesivo y stickers</h3>
+        <p>Vitrinas, señalética, etiquetas y stickers troquelados.</p>
+      </div>
+    </article>
+    <article class="svc reveal" data-item="Rotulación vehicular" data-cat="Servicios" data-desc="Autos, camionetas y flotas en vinilo">
+      <img src="assets/img/servicio-rotulacion.webp" alt="Auto deportivo forrado en vinilo verde" loading="lazy">
+      <div class="svc-body">
+        <h3>Rotulación vehicular</h3>
+        <p>Gráfica para autos, camionetas y flotas en vinilo de alta adherencia.</p>
+      </div>
+    </article>
+    <article class="svc reveal" data-item="DTF textil" data-cat="Servicios" data-desc="Poleras, polerones y uniformes">
+      <img src="assets/img/servicio-dtf.webp" alt="Estantería con poleras estampadas" loading="lazy">
+      <div class="svc-body">
+        <h3>DTF textil</h3>
+        <p>Poleras, polerones y uniformes con colores vivos que aguantan el lavado.</p>
+      </div>
+    </article>
+    <article class="svc reveal" data-item="DTF UV" data-cat="Servicios" data-desc="Tazas, botellas, cajas y superficies rígidas">
+      <img src="assets/img/servicio-dtf-uv.webp" alt="Tazas de colores con diseños impresos" loading="lazy">
+      <div class="svc-body">
+        <h3>DTF UV</h3>
+        <p>Transfer para tazas, botellas, cajas y superficies rígidas. Se pega y listo.</p>
+      </div>
+    </article>
+    <article class="svc svc-color reveal" data-item="Lonas y pendones" data-cat="Servicios" data-desc="Pendones roller, lonas y gigantografías">
+      <img src="assets/img/servicio-lonas.webp" alt="Lonas y pendones impresos" loading="lazy" onerror="this.remove()">
+      <div class="svc-body">
+        <h3>Lonas y pendones</h3>
+        <p>Pendones roller, lonas y gigantografías para eventos, ferias y fachadas.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="svc-cta reveal">
+    <p><strong>¿Tienes un proyecto en mente?</strong> Mándanos medidas y una foto del lugar; te respondemos con precio y plazo.</p>
+    <a href="https://wa.me/56936165116" class="btn btn-ink" data-wa data-wa-text="Hola Cuare, quiero cotizar un servicio de impresión." target="_blank" rel="noopener">Cotizar impresión</a>
+  </div>
+</section>
+
+<!-- ============ PLOTTER ============ -->
+<section class="plotter" id="plotter">
+  <div class="plotter-inner" data-item="Plotter HP Latex 360" data-cat="Plotter" data-desc="Gran formato hasta 1,63 m · tintas látex" data-img="assets/img/plotter-hp-latex-360.webp">
+    <div class="plotter-media reveal">
+      <figure class="plotter-main"><img src="assets/img/plotter-hp-latex-360.webp" alt="Plotter HP de gran formato imprimiendo afiches a color" loading="lazy"></figure>
+      <figure class="plotter-second"><img src="assets/img/plotter-hp-latex-industria.webp" alt="Equipo HP Latex en una planta de impresión" loading="lazy"></figure>
+      <p class="plotter-note">Imágenes referenciales</p>
+    </div>
+    <div class="plotter-copy">
+      <p class="eyebrow eyebrow-light"><span class="dot dot-b"></span>Gran formato</p>
+      <h2 class="h2 reveal">Plotter HP Latex 360</h2>
+      <p class="lead reveal">Es el corazón de nuestro taller. Imprime con tintas látex de base agua: las piezas salen secas, sin olor y listas para instalar, tanto en interior como en exterior.</p>
+      <dl class="specs reveal">
+        <div><dt>Ancho de impresión</dt><dd>Hasta 1,63 m (64″)</dd></div>
+        <div><dt>Tintas</dt><dd>Látex HP, base agua</dd></div>
+        <div><dt>Materiales</dt><dd>Vinilo, lona, papel mural, tela y papel</dd></div>
+        <div><dt>Uso</dt><dd>Interior y exterior</dd></div>
+      </dl>
+      <a href="https://wa.me/56936165116" class="btn btn-yellow reveal" data-wa data-wa-text="Hola Cuare, quiero cotizar una impresión en el plotter HP Latex 360." target="_blank" rel="noopener">Cotizar en gran formato</a>
+    </div>
+  </div>
 </section>
 
 <!-- ============ IMPRESORAS ============ -->
 <section class="section printers" id="impresoras">
-  <header class="section-head">
-    <p class="kicker mono"><span class="dot dot-b"></span>02 — Sala de máquinas</p>
-    <h2 class="section-title reveal">Seis impresoras<br>que no <em class="hl hl-y">se rinden</em>.</h2>
-    <p class="section-lead reveal">Láser monocromo, de escritorio o de alto volumen. Elegimos los modelos que mejor envejecen: piezas comunes, tóner fácil de encontrar, mecánica honesta.</p>
+  <header class="section-head section-head-row">
+    <div>
+      <p class="eyebrow"><span class="dot dot-b"></span>Equipos reacondicionados</p>
+      <h2 class="h2 reveal">Impresoras láser<br>listas para trabajar.</h2>
+    </div>
+    <p class="lead reveal">Modelos que envejecen bien: piezas comunes, tóner fácil de encontrar y mecánica confiable. Cada una pasa por limpieza y pruebas antes de salir.</p>
   </header>
 
-  <div class="sheet-grid">
-    <article class="sheet sheet-xl reveal" data-tilt>
-      <figure class="ph"><img src="assets/img/impresora-hp-e52645.webp" alt="HP LaserJet E52645" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>HP LaserJet E52645</b>assets/img/impresora-hp-e52645.webp</figcaption></figure>
-      <div class="sheet-body">
-        <p class="sheet-code mono">Nº 4002 · Alto volumen</p>
+  <div class="prod-grid">
+    <article class="prod prod-feature reveal" data-item="HP LaserJet E52645" data-cat="Impresoras" data-desc="Nº 4002 · Alto volumen · Monocromo" data-price="$280.000">
+      <figure class="ph"><img src="assets/img/impresora-hp-e52645.webp" alt="HP LaserJet E52645" loading="lazy" onerror="this.remove()"><figcaption class="ph-label"><svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg><span>Foto próximamente</span><small>impresora-hp-e52645.webp</small></figcaption></figure>
+      <div class="prod-body">
+        <p class="prod-meta"><span class="badge">Alto volumen</span>Nº 4002</p>
         <h3>HP LaserJet E52645</h3>
-        <ul class="chips mono"><li>Mono</li><li>Tóner</li><li>Empresa</li></ul>
-        <p class="sheet-price"><span class="mono">CLP</span> $280.000</p>
+        <p class="prod-desc">Multifuncional de empresa para oficinas con mucho movimiento de papel.</p>
+        <ul class="tags"><li>Monocromo</li><li>Tóner</li><li>Empresa</li></ul>
+        <div class="prod-foot"><p class="price">$280.000</p><a class="btn btn-ink btn-sm" href="https://wa.me/56936165116" data-wa data-wa-text="Hola Cuare, me interesa la HP LaserJet E52645 (Nº 4002)." target="_blank" rel="noopener">Cotizar</a></div>
       </div>
     </article>
 
-    <article class="sheet reveal" data-tilt>
-      <figure class="ph"><img src="assets/img/impresora-hp-m402.webp" alt="HP LaserJet M402" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>HP LaserJet M402</b>assets/img/impresora-hp-m402.webp</figcaption></figure>
-      <div class="sheet-body">
-        <p class="sheet-code mono">Nº 4009</p>
+    <article class="prod reveal" data-item="HP LaserJet M402" data-cat="Impresoras" data-desc="Nº 4009 · Monocromo · Wi-Fi" data-price="$180.000">
+      <figure class="ph"><img src="assets/img/impresora-hp-m402.webp" alt="HP LaserJet M402" loading="lazy" onerror="this.remove()"><figcaption class="ph-label"><svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg><span>Foto próximamente</span><small>impresora-hp-m402.webp</small></figcaption></figure>
+      <div class="prod-body">
+        <p class="prod-meta">Nº 4009</p>
         <h3>HP LaserJet M402</h3>
-        <ul class="chips mono"><li>Mono</li><li>Wi-Fi</li><li>Tóner</li></ul>
-        <p class="sheet-price"><span class="mono">CLP</span> $180.000</p>
+        <ul class="tags"><li>Monocromo</li><li>Wi-Fi</li></ul>
+        <div class="prod-foot"><p class="price">$180.000</p><a class="btn btn-line btn-sm" href="https://wa.me/56936165116" data-wa data-wa-text="Hola Cuare, me interesa la HP LaserJet M402 (Nº 4009)." target="_blank" rel="noopener">Cotizar</a></div>
       </div>
     </article>
 
-    <article class="sheet reveal" data-tilt>
-      <figure class="ph"><img src="assets/img/impresora-hp-m404.webp" alt="HP LaserJet M404" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>HP LaserJet M404</b>assets/img/impresora-hp-m404.webp</figcaption></figure>
-      <div class="sheet-body">
-        <p class="sheet-code mono">Nº 4001 · Varias unidades</p>
+    <article class="prod reveal" data-item="HP LaserJet M404" data-cat="Impresoras" data-desc="Nº 4001 · Monocromo · Wi-Fi · Varias unidades" data-price="Desde $80.000">
+      <figure class="ph"><img src="assets/img/impresora-hp-m404.webp" alt="HP LaserJet M404" loading="lazy" onerror="this.remove()"><figcaption class="ph-label"><svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg><span>Foto próximamente</span><small>impresora-hp-m404.webp</small></figcaption></figure>
+      <div class="prod-body">
+        <p class="prod-meta"><span class="badge badge-y">Varias unidades</span>Nº 4001</p>
         <h3>HP LaserJet M404</h3>
-        <ul class="chips mono"><li>Mono</li><li>Wi-Fi</li><li>Tóner</li></ul>
-        <p class="sheet-price"><span class="mono">Desde</span> $80.000</p>
+        <ul class="tags"><li>Monocromo</li><li>Wi-Fi</li></ul>
+        <div class="prod-foot"><p class="price"><small>Desde</small> $80.000</p><a class="btn btn-line btn-sm" href="https://wa.me/56936165116" data-wa data-wa-text="Hola Cuare, me interesa la HP LaserJet M404 (Nº 4001)." target="_blank" rel="noopener">Cotizar</a></div>
       </div>
     </article>
 
-    <article class="sheet reveal" data-tilt>
-      <figure class="ph"><img src="assets/img/impresora-canon-mf113w.webp" alt="Canon MF113W" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>Canon MF113W</b>assets/img/impresora-canon-mf113w.webp</figcaption></figure>
-      <div class="sheet-body">
-        <p class="sheet-code mono">Nº 4004</p>
+    <article class="prod reveal" data-item="Canon MF113W" data-cat="Impresoras" data-desc="Nº 4004 · Monocromo · Compacta" data-price="Consultar">
+      <figure class="ph"><img src="assets/img/impresora-canon-mf113w.webp" alt="Canon MF113W" loading="lazy" onerror="this.remove()"><figcaption class="ph-label"><svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg><span>Foto próximamente</span><small>impresora-canon-mf113w.webp</small></figcaption></figure>
+      <div class="prod-body">
+        <p class="prod-meta">Nº 4004</p>
         <h3>Canon MF113W</h3>
-        <ul class="chips mono"><li>Mono</li><li>Tóner</li><li>Compacta</li></ul>
-        <p class="sheet-price sheet-price-ask"><a href="#contacto">Consultar precio →</a></p>
+        <ul class="tags"><li>Monocromo</li><li>Compacta</li></ul>
+        <div class="prod-foot"><p class="price price-ask">Consultar</p><a class="btn btn-line btn-sm" href="https://wa.me/56936165116" data-wa data-wa-text="Hola Cuare, ¿qué precio tiene la Canon MF113W (Nº 4004)?" target="_blank" rel="noopener">Cotizar</a></div>
       </div>
     </article>
 
-    <article class="sheet reveal" data-tilt>
-      <figure class="ph"><img src="assets/img/impresora-brother-hl2270dw.webp" alt="Brother HL-2270DW" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>Brother HL-2270DW</b>assets/img/impresora-brother-hl2270dw.webp</figcaption></figure>
-      <div class="sheet-body">
-        <p class="sheet-code mono">Nº 4011</p>
+    <article class="prod reveal" data-item="Brother HL-2270DW" data-cat="Impresoras" data-desc="Nº 4011 · Monocromo · Escritorio" data-price="$40.000">
+      <figure class="ph"><img src="assets/img/impresora-brother-hl2270dw.webp" alt="Brother HL-2270DW" loading="lazy" onerror="this.remove()"><figcaption class="ph-label"><svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg><span>Foto próximamente</span><small>impresora-brother-hl2270dw.webp</small></figcaption></figure>
+      <div class="prod-body">
+        <p class="prod-meta">Nº 4011</p>
         <h3>Brother HL-2270DW</h3>
-        <ul class="chips mono"><li>Mono</li><li>Tóner</li><li>Escritorio</li></ul>
-        <p class="sheet-price"><span class="mono">CLP</span> $40.000</p>
+        <ul class="tags"><li>Monocromo</li><li>Escritorio</li></ul>
+        <div class="prod-foot"><p class="price">$40.000</p><a class="btn btn-line btn-sm" href="https://wa.me/56936165116" data-wa data-wa-text="Hola Cuare, me interesa la Brother HL-2270DW (Nº 4011)." target="_blank" rel="noopener">Cotizar</a></div>
       </div>
     </article>
 
-    <article class="sheet reveal" data-tilt>
-      <figure class="ph"><img src="assets/img/impresora-brother-hll2320d.webp" alt="Brother HL-L2320D" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>Brother HL-L2320D</b>assets/img/impresora-brother-hll2320d.webp</figcaption></figure>
-      <div class="sheet-body">
-        <p class="sheet-code mono">Nº 4010</p>
+    <article class="prod reveal" data-item="Brother HL-L2320D" data-cat="Impresoras" data-desc="Nº 4010 · Monocromo · Dúplex" data-price="$40.000">
+      <figure class="ph"><img src="assets/img/impresora-brother-hll2320d.webp" alt="Brother HL-L2320D" loading="lazy" onerror="this.remove()"><figcaption class="ph-label"><svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg><span>Foto próximamente</span><small>impresora-brother-hll2320d.webp</small></figcaption></figure>
+      <div class="prod-body">
+        <p class="prod-meta">Nº 4010</p>
         <h3>Brother HL-L2320D</h3>
-        <ul class="chips mono"><li>Mono</li><li>Tóner</li><li>Dúplex</li></ul>
-        <p class="sheet-price"><span class="mono">CLP</span> $40.000</p>
+        <ul class="tags"><li>Monocromo</li><li>Dúplex</li></ul>
+        <div class="prod-foot"><p class="price">$40.000</p><a class="btn btn-line btn-sm" href="https://wa.me/56936165116" data-wa data-wa-text="Hola Cuare, me interesa la Brother HL-L2320D (Nº 4010)." target="_blank" rel="noopener">Cotizar</a></div>
       </div>
     </article>
   </div>
 </section>
 
-<!-- ============ STATEMENT ============ -->
-<section class="statement" aria-label="Manifiesto">
-  <div class="statement-shapes" aria-hidden="true"><i></i><i></i></div>
-  <p class="statement-text" data-fill>Una buena impresora no se nota. No pide atención, no se atasca un lunes a las nueve, no te obliga a llamar a nadie. Simplemente imprime.</p>
-</section>
-
 <!-- ============ MONITORES ============ -->
 <section class="section monitors" id="monitores">
-  <header class="section-head section-head-split">
-    <p class="kicker mono"><span class="dot dot-y"></span>03 — Pantallas</p>
-    <h2 class="section-title reveal">Monitores para<br>mirar <em class="hl hl-r">ocho horas</em>.</h2>
-    <p class="section-lead reveal">LG y ViewSonic, de 19″ a 22″, con base regulable. Ideales para armar puestos de trabajo completos sin pagar precio de vitrina.</p>
-  </header>
+  <div class="mon-layout">
+    <div class="mon-collage reveal">
+      <figure class="mon-big"><img src="assets/img/monitores-puesto.webp" alt="Escritorio con monitor, teclado y computador" loading="lazy"></figure>
+      <figure class="mon-small mon-small-a"><img src="assets/img/monitor-lg-22m38a.webp" alt="Monitor LG panorámico" loading="lazy"></figure>
+      <figure class="mon-small mon-small-b"><img src="assets/img/monitor-lg-w1943c.webp" alt="Monitor LG de 19 pulgadas" loading="lazy"></figure>
+    </div>
+    <div class="mon-copy">
+      <p class="eyebrow"><span class="dot dot-y"></span>Pantallas</p>
+      <h2 class="h2 reveal">Monitores para<br>puestos completos.</h2>
+      <p class="lead reveal">LG de 19″ a 22″, probados y con base regulable. Ideales para armar varios puestos sin pagar precio de vitrina.</p>
+      <ol class="mon-list">
+        <li class="mon-row reveal" data-item="Monitor LG 22M38A" data-cat="Monitores" data-desc="22″ · HDMI · VGA" data-price="$40.000"><span class="inch">22″</span><span class="mon-name"><b>LG 22M38A</b><small>HDMI · VGA</small></span><span class="mon-price">$40.000</span></li>
+        <li class="mon-row reveal" data-item="Monitor LG 22EN33" data-cat="Monitores" data-desc="22″ · VGA" data-price="$25.000"><span class="inch">22″</span><span class="mon-name"><b>LG 22EN33</b><small>VGA</small></span><span class="mon-price">$25.000</span></li>
+        <li class="mon-row reveal" data-item="Monitor LG E2042C" data-cat="Monitores" data-desc="20″ · HDMI · VGA" data-price="$25.000"><span class="inch">20″</span><span class="mon-name"><b>LG E2042C</b><small>HDMI · VGA</small></span><span class="mon-price">$25.000</span></li>
+        <li class="mon-row reveal" data-item="Monitor LG 20M38A" data-cat="Monitores" data-desc="20″ · VGA" data-price="$25.000"><span class="inch">20″</span><span class="mon-name"><b>LG 20M38A</b><small>VGA</small></span><span class="mon-price">$25.000</span></li>
+        <li class="mon-row reveal" data-item="Monitor LG W1943C" data-cat="Monitores" data-desc="19″ · VGA · Precio por volumen" data-price="$20.000"><span class="inch">19″</span><span class="mon-name"><b>LG W1943C</b><small>VGA · Precio por volumen</small></span><span class="mon-price">$20.000</span></li>
+      </ol>
+    </div>
+  </div>
 
-  <ol class="mon-list" data-mon-list>
-    <li class="mon-row reveal" data-preview="LG 22M38A">
-      <span class="mon-inch mono">22″</span>
-      <div class="mon-name"><h3>LG 22M38A</h3><p class="mono">HDMI · VGA · Base regulable</p></div>
-      <span class="mon-tag mono">Nº 801</span>
-      <span class="mon-price">$40.000</span>
-      <figure class="ph mon-ph"><img src="assets/img/monitor-lg-22m38a.webp" alt="Monitor LG 22M38A" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>LG 22M38A</b>assets/img/monitor-lg-22m38a.webp</figcaption></figure>
-    </li>
-    <li class="mon-row reveal" data-preview="LG 22EN33">
-      <span class="mon-inch mono">22″</span>
-      <div class="mon-name"><h3>LG 22EN33</h3><p class="mono">VGA · Base regulable</p></div>
-      <span class="mon-tag mono">Nº 804</span>
-      <span class="mon-price">$25.000</span>
-      <figure class="ph mon-ph"><img src="assets/img/monitor-lg-22en33.webp" alt="Monitor LG 22EN33" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>LG 22EN33</b>assets/img/monitor-lg-22en33.webp</figcaption></figure>
-    </li>
-    <li class="mon-row reveal" data-preview="LG E2042C">
-      <span class="mon-inch mono">20″</span>
-      <div class="mon-name"><h3>LG E2042C</h3><p class="mono">HDMI · VGA · Base regulable</p></div>
-      <span class="mon-tag mono">Nº 802</span>
-      <span class="mon-price">$25.000</span>
-      <figure class="ph mon-ph"><img src="assets/img/monitor-lg-e2042c.webp" alt="Monitor LG E2042C" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>LG E2042C</b>assets/img/monitor-lg-e2042c.webp</figcaption></figure>
-    </li>
-    <li class="mon-row reveal" data-preview="LG 20M38A">
-      <span class="mon-inch mono">20″</span>
-      <div class="mon-name"><h3>LG 20M38A</h3><p class="mono">VGA · Base regulable</p></div>
-      <span class="mon-tag mono">Nº 803</span>
-      <span class="mon-price">$25.000</span>
-      <figure class="ph mon-ph"><img src="assets/img/monitor-lg-20m38a.webp" alt="Monitor LG 20M38A" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>LG 20M38A</b>assets/img/monitor-lg-20m38a.webp</figcaption></figure>
-    </li>
-    <li class="mon-row reveal" data-preview="LG W1943C">
-      <span class="mon-inch mono">19″</span>
-      <div class="mon-name"><h3>LG W1943C</h3><p class="mono">VGA · Base regulable · Por volumen</p></div>
-      <span class="mon-tag mono">Nº 805</span>
-      <span class="mon-price">$20.000</span>
-      <figure class="ph mon-ph"><img src="assets/img/monitor-lg-w1943c.webp" alt="Monitor LG W1943C" loading="lazy" onerror="this.remove()"><figcaption class="ph-label mono"><b>LG W1943C</b>assets/img/monitor-lg-w1943c.webp</figcaption></figure>
-    </li>
-  </ol>
+  <aside class="supplies reveal" id="toner" aria-label="Tóner y consumibles" data-item="Tóner y consumibles" data-cat="Tóner" data-desc="El tóner correcto para tu impresora">
+    <figure><img src="assets/img/toner-consumibles.webp" alt="Impresora abierta con cartuchos de tóner de colores" loading="lazy"></figure>
+    <div>
+      <h3>Tóner y consumibles</h3>
+      <p>Te ayudamos a encontrar el tóner correcto para tu equipo, aunque no nos lo hayas comprado a nosotros.</p>
+      <a href="https://wa.me/56936165116" class="link-arrow" data-wa data-wa-text="Hola Cuare, busco tóner para mi impresora." target="_blank" rel="noopener">Consultar tóner <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
 </section>
 
 <!-- ============ PROCESO ============ -->
 <section class="section process" id="proceso">
-  <header class="section-head">
-    <p class="kicker mono"><span class="dot dot-r"></span>04 — Proceso</p>
-    <h2 class="section-title reveal">Recibir. Probar.<br>Ajustar. <em class="hl hl-b">Entregar.</em></h2>
-  </header>
-  <ol class="steps">
-    <li class="step step-y reveal"><span class="step-n mono">01</span><h3>Recibimos</h3><p>Cada equipo entra con un código y una ficha. Sabemos de dónde viene y en qué estante está.</p><i class="step-shape step-circle" aria-hidden="true"></i></li>
-    <li class="step step-r reveal"><span class="step-n mono">02</span><h3>Probamos</h3><p>Imprimimos páginas de prueba, revisamos rodillos, fusor y conexiones. Lo que falla, se aparta.</p><i class="step-shape step-square" aria-hidden="true"></i></li>
-    <li class="step step-b reveal"><span class="step-n mono">03</span><h3>Ajustamos</h3><p>Limpieza interior y exterior, consumibles revisados y configuración de fábrica.</p><i class="step-shape step-tri" aria-hidden="true"></i></li>
-    <li class="step step-k reveal"><span class="step-n mono">04</span><h3>Entregamos</h3><p>Te lo dejamos listo para conectar. Si compras varios, coordinamos la entrega del lote completo.</p><i class="step-shape step-bar" aria-hidden="true"></i></li>
-  </ol>
+  <div class="process-layout">
+    <figure class="process-media reveal"><img src="assets/img/proceso-revision.webp" alt="Impresora abierta durante la revisión, con el tóner a la vista" loading="lazy"></figure>
+    <div>
+      <p class="eyebrow"><span class="dot dot-r"></span>Cómo trabajamos</p>
+      <h2 class="h2 reveal">Revisado antes<br>de llegar a tu oficina.</h2>
+      <ol class="steps">
+        <li class="step reveal"><span class="step-n">1</span><div><h3>Recibimos</h3><p>Cada equipo entra con código y ficha. Sabemos de dónde viene y dónde está.</p></div></li>
+        <li class="step reveal"><span class="step-n">2</span><div><h3>Probamos</h3><p>Páginas de prueba, rodillos, fusor y conexiones. Lo que falla, se aparta.</p></div></li>
+        <li class="step reveal"><span class="step-n">3</span><div><h3>Ajustamos</h3><p>Limpieza interior y exterior, consumibles revisados y configuración de fábrica.</p></div></li>
+        <li class="step reveal"><span class="step-n">4</span><div><h3>Entregamos</h3><p>Listo para conectar. Si compras varios, coordinamos la entrega del lote completo.</p></div></li>
+      </ol>
+    </div>
+  </div>
 </section>
 
 <!-- ============ CONTACTO ============ -->
-<section class="contact" id="contacto">
-  <div class="contact-grid">
+<section class="section contact" id="contacto">
+  <div class="contact-card">
     <div class="contact-intro">
-      <p class="kicker mono"><span class="dot dot-y"></span>05 — Contacto</p>
-      <h2 class="contact-title reveal">¿Cuántos<br>equipos<br><em>necesitas?</em></h2>
-      <p class="contact-lead reveal">Cuéntanos qué buscas y para cuántas personas. Te respondemos con modelos disponibles y precio por unidad o por lote.</p>
-      <ul class="contact-data mono">
+      <p class="eyebrow eyebrow-light"><span class="dot dot-y"></span>Contacto</p>
+      <h2 class="h2 reveal">Cuéntanos qué necesitas.</h2>
+      <p class="lead reveal">Una impresión, un mural o equipos para toda la oficina: te respondemos con disponibilidad, precio y plazo.</p>
+      <ul class="contact-data">
+        <li><span>WhatsApp</span><a href="https://wa.me/56936165116" data-wa target="_blank" rel="noopener" data-contact-phone>+56 9 3616 5116</a></li>
         <li><span>Correo</span><a href="mailto:cuarelimitada@gmail.com" data-contact-email>cuarelimitada@gmail.com</a></li>
-        <li><span>Teléfono</span><a href="tel:+56936165116" data-contact-phone>+56 9 3616 5116</a></li>
         <li><span>Ubicación</span><span data-contact-address>Santiago, Chile</span></li>
       </ul>
+      <a href="https://wa.me/56936165116" class="btn btn-wa" data-wa target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Abrir WhatsApp</a>
     </div>
 
     <form class="contact-form" data-form novalidate>
       <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
-      <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+      <div class="field"><label for="f-empresa">Empresa <small>(opcional)</small></label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
       <div class="field"><label for="f-email">Correo</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel"></div>
       <fieldset class="field field-full">
         <legend>Me interesa</legend>
         <div class="pick">
+          <label><input type="checkbox" name="interes" value="Servicio de impresión"><span>Impresión</span></label>
           <label><input type="checkbox" name="interes" value="Impresoras"><span>Impresoras</span></label>
           <label><input type="checkbox" name="interes" value="Monitores"><span>Monitores</span></label>
           <label><input type="checkbox" name="interes" value="Tóner y consumibles"><span>Tóner</span></label>
-          <label><input type="checkbox" name="interes" value="Un lote completo"><span>Un lote</span></label>
         </div>
       </fieldset>
-      <div class="field field-full"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" rows="4" placeholder="Ej.: necesito 5 impresoras láser y 5 monitores de 22″ para una oficina nueva."></textarea></div>
+      <div class="field field-full"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" rows="4" placeholder="Ej.: necesito un mural de 3 × 2,4 m para una oficina, o 5 impresoras láser."></textarea></div>
       <div class="form-foot field-full">
-        <button type="submit" class="btn btn-red btn-big">Enviar mensaje <span aria-hidden="true">→</span></button>
-        <p class="form-status mono" data-form-status role="status"></p>
+        <button type="submit" class="btn btn-red">Enviar mensaje</button>
+        <p class="form-status" data-form-status role="status"></p>
       </div>
     </form>
   </div>
@@ -285,17 +437,41 @@
 </main>
 
 <footer class="footer">
-  <p class="footer-word" aria-hidden="true"><span>C</span><span>U</span><span>A</span><span>R</span><span>E</span></p>
-  <div class="footer-row mono">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#top" class="logo logo-light" aria-label="Cuare Limitada, volver arriba">
+        <span class="logo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="logo-word">Cuare<small>Limitada</small></span>
+      </a>
+      <p>Impresión de gran formato y equipos de oficina reacondicionados en Santiago de Chile.</p>
+    </div>
+    <nav class="footer-col" aria-label="Secciones">
+      <b>Secciones</b>
+      <a href="#servicios">Servicios</a><a href="#plotter">Plotter HP Latex</a><a href="#impresoras">Impresoras</a><a href="#monitores">Monitores</a>
+    </nav>
+    <div class="footer-col">
+      <b>Contacto</b>
+      <a href="https://wa.me/56936165116" data-wa target="_blank" rel="noopener">+56 9 3616 5116</a>
+      <a href="mailto:cuarelimitada@gmail.com">cuarelimitada@gmail.com</a>
+      <span>Santiago, Chile</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
     <span>© 2026 Cuare Limitada</span>
-    <span>Impresoras y monitores reacondicionados</span>
-    <a href="#top" data-invert>Volver arriba ↑</a>
+    <a href="creditos.html">Créditos fotográficos</a>
   </div>
 </footer>
 
-<script defer src="lib/gsap.min.js?v=20261129"></script>
-<script defer src="lib/ScrollTrigger.min.js?v=20261129"></script>
-<script defer src="lib/manifest.js?v=20261129"></script>
-<script defer src="main.js?v=20261129"></script>
+<a href="https://wa.me/56936165116" class="wa-float" data-wa target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M7 8V3.5h10V8M5 8h14a2 2 0 0 1 2 2v6h-4M7 16H3v-6a2 2 0 0 1 2-2M7 13h10v7.5H7z"/><circle cx="17.5" cy="11" r=".9" fill="currentColor"/></symbol>
+</svg>
+
+<script defer src="lib/manifest.js?v=20261201-3"></script>
+<script defer src="main.js?v=20261201-3"></script>
 </body>
 </html>

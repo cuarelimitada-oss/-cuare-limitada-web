@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos fotográficos — Cuare Limitada</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261201-3">
+</head>
+<body class="page-credits">
+  <main class="credits-main">
+    <a class="credits-back" href="index.html">← Volver a la web</a>
+    <h1>Créditos fotográficos</h1>
+    <p>Las fotos y el video de esta web son referenciales y se usan bajo licencias libres, vía <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://openverse.org" target="_blank" rel="noopener">Openverse</a> y <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> (video de portada). Gracias a sus autores.</p>
+    <ul class="credits-list" data-credits><li>Cargando créditos…</li></ul>
+  </main>
+  <script>
+    (function () {
+      var list = document.querySelector("[data-credits]");
+      function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+      fetch("assets/credits.json?v=20261201-3").then(function (r) { return r.json(); }).then(function (c) {
+        list.innerHTML = Object.keys(c).map(function (k) {
+          var x = c[k];
+          var who = x.creator_url ? '<a href="' + esc(x.creator_url) + '" target="_blank" rel="noopener">' + esc(x.creator) + "</a>" : esc(x.creator || "Autor desconocido");
+          var lic = String(x.license || "").toUpperCase() + (x.license_version ? " " + x.license_version : "");
+          return "<li><strong>" + esc(x.title) + "</strong> — " + who + " (" + esc(x.source) + ") · " +
+            '<a href="' + esc(x.license_url) + '" target="_blank" rel="noopener">' + esc(lic) + "</a> · " +
+            '<a href="' + esc(x.foreign_landing_url) + '" target="_blank" rel="noopener">Original ↗</a></li>';
+        }).join("");
+      }).catch(function () { list.innerHTML = "<li>Abre la web desde un servidor para ver los créditos (assets/credits.json).</li>"; });
+    })();
+  </script>
+</body>
+</html>

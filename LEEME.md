@@ -1,26 +1,51 @@
 # Cuare Limitada — web
 
-## Cómo poner las fotos
-Guarda cada foto en `assets/img/` con estos nombres exactos (formato .webp). Aparecen solas, sin tocar el código:
+Web estática (HTML + CSS + JS). No necesita instalar nada.
 
-| Archivo | Dónde se ve |
-|---|---|
-| hero-impresora.webp | Foto principal de la portada |
-| impresora-hp-e52645.webp | HP LaserJet E52645 (tarjeta grande) |
-| impresora-hp-m402.webp | HP LaserJet M402 |
-| impresora-hp-m404.webp | HP LaserJet M404 |
-| impresora-canon-mf113w.webp | Canon MF113W |
-| impresora-brother-hl2270dw.webp | Brother HL-2270DW |
-| impresora-brother-hll2320d.webp | Brother HL-L2320D (franja ancha) |
-| monitor-lg-22m38a.webp | LG 22M38A |
-| monitor-lg-22en33.webp | LG 22EN33 |
-| monitor-lg-e2042c.webp | LG E2042C |
-| monitor-lg-20m38a.webp | LG 20M38A |
-| monitor-lg-w1943c.webp | LG W1943C |
+## Fotos
+Las fotos actuales son de stock con licencia Creative Commons (créditos en `creditos.html`).
+Para poner fotos propias, guárdalas en `assets/img/` en formato **.webp** con el nombre exacto de la tabla: reemplazan a la actual o llenan el espacio "Foto próximamente".
 
-## Datos que debes completar
-- Correo, teléfono y dirección: `lib/manifest.js` (y los mismos textos en `index.html`, sección Contacto).
-- Precios: vienen del inventario (precio de venta usado). El Canon MF113W no tenía precio, por eso dice "Consultar precio".
+| Archivo | Dónde se ve | Hoy |
+|---|---|---|
+| hero-gran-formato.webp | Fondo de la portada | Stock |
+| plotter-hp-latex-360.webp | Plotter (portada y sección propia) | Stock referencial |
+| plotter-hp-latex-industria.webp | Plotter, foto pequeña | Stock referencial |
+| servicio-papel-mural.webp | Servicio papel mural | Stock |
+| servicio-vinilo.webp | Servicio vinilo y stickers | Stock |
+| servicio-rotulacion.webp | Servicio rotulación vehicular | Stock |
+| servicio-dtf.webp | Servicio DTF textil | Stock |
+| servicio-dtf-uv.webp | Servicio DTF UV | Stock |
+| servicio-lonas.webp | Servicio lonas y pendones | Vacío (tarjeta de color) |
+| impresora-hp-e52645.webp | HP LaserJet E52645 | Vacío |
+| impresora-hp-m402.webp | HP LaserJet M402 | Vacío |
+| impresora-hp-m404.webp | HP LaserJet M404 | Vacío |
+| impresora-canon-mf113w.webp | Canon MF113W | Vacío |
+| impresora-brother-hl2270dw.webp | Brother HL-2270DW | Vacío |
+| impresora-brother-hll2320d.webp | Brother HL-L2320D | Vacío |
+| monitores-puesto.webp | Monitores, foto grande | Stock |
+| monitor-lg-22m38a.webp | Monitores, foto pequeña | Stock |
+| monitor-lg-w1943c.webp | Monitores, foto pequeña | Stock |
+| toner-consumibles.webp | Franja de tóner | Stock |
+| proceso-revision.webp | Cómo trabajamos | Stock |
 
-## Publicar en Hostinger
-Sube todo el contenido de esta carpeta (incluido `.htaccess`) a `public_html`. En cada cambio, sube el número `?v=20261129` en `index.html`.
+Si cambias una foto de stock por una propia, borra su entrada en `assets/credits.json`.
+
+## Video de la portada
+`assets/video/portada-impresion.mp4` (computador) y `portada-impresion-movil.mp4` (celular), de Pexels. Para usar un video propio, reemplaza esos dos archivos con el mismo nombre (MP4, horizontal, sin sonido, idealmente menos de 5 MB).
+
+## Banners de la portada
+Son 4 (gran formato con video, estampado DTF, impresoras y monitores) y rotan cada 7 segundos. Están en `index.html`, dentro de `<section class="banner">`: cada `<article class="slide">` es uno. Para cambiar un texto, edítalo ahí; para cambiar una foto, cambia el `src` de su `<img>`.
+
+## Buscador de la cabecera
+Lista sola todo lo que tiene `data-item` en `index.html`. Si agregas un producto o servicio, copia una tarjeta existente y cambia sus `data-item`, `data-desc` y `data-price`: aparece en el buscador automáticamente.
+
+## Datos de contacto
+Correo, teléfono, WhatsApp y dirección: `lib/manifest.js` (y los mismos textos en `index.html`).
+Los botones "Cotizar" abren WhatsApp con un mensaje ya escrito.
+
+## Publicar
+- **Vercel**: cada cambio que subas a GitHub se publica solo.
+- **Hostinger**: sube todo el contenido de esta carpeta (incluido `.htaccess`) a `public_html`. La carpeta `assets/photos/source/` son los originales: no hace falta subirla.
+
+En cada cambio de `styles.css` o `main.js`, sube el número `?v=20261201-3` en `index.html` y `creditos.html`.
